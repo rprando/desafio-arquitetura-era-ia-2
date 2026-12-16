@@ -1,0 +1,26 @@
+name: Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare environment file
+        run: cp .env.example .env
+
+      - name: Start stack from clean state
+        run: docker compose down -v && docker compose up -d --build --wait
+
+      - name: Run paired quality gate
+        run: python3 evals/gate.py
+
+      - name: Show container logs on failure
+        if: failure()
+        run: docker compose logs --tail=100
