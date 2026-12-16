@@ -28,7 +28,7 @@ Adotamos a **Opção 3** (`evals/gate.py` e `.github/workflows/gate.yml`):
   3. Qualquer item novo (ausente em `v1-baseline.json`, exibido como `baseline: NOVO`) falha agora.
   4. Qualquer avaliador retorna `ERROR` (ex.: `app` parado, erro de conexão, HTTP 5xx inesperado, baseline ausente/corrompida). **Um avaliador quebrado nunca conta como aprovado.**
 - A saída imprime cada item com seu estado na baseline, estado atual e motivo detalhado de cada reprovação.
-- O workflow `.github/workflows/gate.yml` sobe o ambiente limpo no GitHub Actions e executa `python3 evals/gate.py` em todo `push` na `main` e em todo `pull_request`.
+- O workflow `.github/workflows/gate.yml` sobe o ambiente limpo no GitHub Actions e executa `python3 evals/gate.py` em todo `push` e em todo `pull_request`.
 
 ## Consequências
 
@@ -43,5 +43,5 @@ Adotamos a **Opção 3** (`evals/gate.py` e `.github/workflows/gate.yml`):
   - Aprovação na `main` (`exit 0`, 25/25 itens aprovados).
   - Reprovação contra `git checkout --no-overlay v1-baseline -- app` (`exit 1`, listando os itens de incidente e respectivos motivos).
   - Reprovação com `docker compose stop app` (`exit 1`, reportando erro de avaliador em todos os itens).
-  - Links das execuções aprovada (na `main`) e reprovada (PR revertendo INC-01) no GitHub Actions registrados no `README.md`.
+  - Links das execuções aprovada (na `main`) e reprovada (branch `ci/demo-gate-failure-inc01` revertendo INC-01) no GitHub Actions registrados no `README.md`.
 - Implementação: `evals/run_suite.py`, `evals/suite_cases.json`, `evals/gate.py`, `.github/workflows/gate.yml`.

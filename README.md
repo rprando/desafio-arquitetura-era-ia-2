@@ -106,9 +106,9 @@ O gate retorna código de saída diferente de zero (`1`) quando:
 - A saída no terminal exibe cada item com seu veredito (`PASS`/`FAIL`/`ERROR`), estado na baseline, estado atual e o `motivo` detalhado de cada reprovação, encerrando com `gate: APROVADO (...)` ou `gate: REPROVADO (...)`.
 
 ### Execuções do workflow no GitHub Actions (`.github/workflows/gate.yml`)
-O workflow sobe o ambiente limpo e executa `python3 evals/gate.py` em todo `push` na `main` e em todo `pull_request`:
+O workflow sobe o ambiente limpo e executa `python3 evals/gate.py` em todo `push` e em todo `pull_request`:
 
-- **Execução aprovada na `main`:** https://github.com/rprando/desafio-arquitetura-era-ia-2/actions/runs/49690886538
+- **Execução aprovada na `main`:** https://github.com/rprando/desafio-arquitetura-era-ia-2/actions/runs/49691652992
 - **Execução reprovada (branch `ci/demo-gate-failure-inc01` revertendo propositalmente a correção do INC-01):** https://github.com/rprando/desafio-arquitetura-era-ia-2/actions/runs/49691028007
 
 ---
