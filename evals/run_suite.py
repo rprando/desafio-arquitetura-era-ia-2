@@ -73,7 +73,8 @@ def http_json(
         status = exc.code
         raw = exc.read().decode("utf-8", errors="replace")
         if status not in allow_statuses:
-            raise EvaluatorError(f"{method} {url} retornou HTTP {status}: {raw[:300]}") from exc
+            snippet = " ".join(raw[:160].split())
+            raise EvaluatorError(f"{method} {url} retornou HTTP {status}: {snippet}") from exc
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         raise EvaluatorError(f"Erro de conexão em {method} {url}: {exc}") from exc
 

@@ -108,8 +108,8 @@ O gate retorna código de saída diferente de zero (`1`) quando:
 ### Execuções do workflow no GitHub Actions (`.github/workflows/gate.yml`)
 O workflow sobe o ambiente limpo e executa `python3 evals/gate.py` em todo `push` na `main` e em todo `pull_request`:
 
-- **Execução aprovada na `main`:** *(link será inserido após execução do workflow)*
-- **Execução reprovada (PR revertendo propositalmente a correção do INC-01):** *(link será inserido após execução do PR)*
+- **Execução aprovada na `main`:** https://github.com/rprando/desafio-arquitetura-era-ia-2/actions/runs/49690886538
+- **Execução reprovada (branch `ci/demo-gate-failure-inc01` revertendo propositalmente a correção do INC-01):** https://github.com/rprando/desafio-arquitetura-era-ia-2/actions/runs/49691028007
 
 ---
 
